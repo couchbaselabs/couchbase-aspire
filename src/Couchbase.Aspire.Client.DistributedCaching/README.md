@@ -6,6 +6,7 @@ Registers an [IDistributedCache](https://learn.microsoft.com/dotnet/api/microsof
 
 ### Prerequisites
 
+- .NET 10 or later.
 - Couchbase or Capella cluster and connection string for accessing the cluster.
 
 ### Install the package
@@ -33,7 +34,7 @@ public ProductsController(IDistributedCache cache)
 }
 ```
 
-When using .NET 9.0 or later, you can register a `HybridCache` which caches both locally and in Couchbase. This also registers `IDistributedCache` and `ICouchbaseCache`.
+You can also register a `HybridCache` which caches both locally and in Couchbase. This also registers `IDistributedCache` and `ICouchbaseCache`.
 
 ```csharp
 builder.AddCouchbaseHybridCache("couchbase");
@@ -120,6 +121,12 @@ In your AppHost project, install the `Couchbase.Aspire.Hosting` library with  [N
 dotnet add package Couchbase.Aspire.Hosting
 ```
 
+The examples below add your service with `AddDotnetProject`, which comes from the `Aspire.Hosting.Dotnet` package:
+
+```dotnetcli
+dotnet add package Aspire.Hosting.Dotnet
+```
+
 Then, in the _AppHost.cs_ file of your project, register a Couchbase cluster and consume the connection using the following methods:
 
 ```csharp
@@ -127,7 +134,7 @@ var couchbase = builder.AddCouchbase("couchbase");
 var cache = couchbase.AddBucket("cache")
     .WithBucketType(BucketType.Ephemeral);
 
-var myService = builder.AddProject<Projects.MyService>()
+var myService = builder.AddDotnetProject("myservice", "../MyService/MyService.csproj")
     .WithReference(cache)
     .WaitFor(cache);
 ```

@@ -6,6 +6,7 @@ Registers [IClusterProvider](https://docs.couchbase.com/dotnet-sdk/current/howto
 
 ### Prerequisites
 
+- .NET 10 or later.
 - Couchbase or Capella cluster and connection string for accessing the cluster.
 
 ### Install the package
@@ -124,18 +125,24 @@ In your AppHost project, install the `Couchbase.Aspire.Hosting` library with  [N
 dotnet add package Couchbase.Aspire.Hosting
 ```
 
+The examples below add your service with `AddDotnetProject`, which comes from the `Aspire.Hosting.Dotnet` package:
+
+```dotnetcli
+dotnet add package Aspire.Hosting.Dotnet
+```
+
 Then, in the _AppHost.cs_ file of your project, register a Couchbase cluster and consume the connection using the following methods:
 
 ```csharp
 var couchbase = builder.AddCouchbase("couchbase");
 var bucket = couchbase.AddBucket("mybucket");
 
-var myService = builder.AddProject<Projects.MyService>()
+var myService = builder.AddDotnetProject("myservice", "../MyService/MyService.csproj")
     .WithReference(bucket)
     .WaitFor(bucket);
 
 // Alternatively, reference the cluster rather than a specific bucket, INamedBucketProvider will not be registered in DI
-var myService2 = builder.AddProject<Projects.MyService>()
+var myService2 = builder.AddDotnetProject("myservice2", "../MyService/MyService.csproj")
     .WithReference(couchbase)
     .WaitFor(couchbase);
 ```

@@ -2,26 +2,22 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
-  <PropertyGroup Label="Preview">
-    <MicrosoftExtensionsCachingHybridPreviewVersion>10.2.0</MicrosoftExtensionsCachingHybridPreviewVersion>
-    <MicrosoftExtensionsConfigurationBinderPreviewVersion>10.0.1</MicrosoftExtensionsConfigurationBinderPreviewVersion>
-    <MicrosoftExtensionsDiagnosticsHealthChecksPreviewVersion>10.0.1</MicrosoftExtensionsDiagnosticsHealthChecksPreviewVersion>
-    <MicrosoftExtensionsHostingAbstractionsPreviewVersion>10.0.1</MicrosoftExtensionsHostingAbstractionsPreviewVersion>
+  <PropertyGroup Label="net10.0">
+    <MicrosoftExtensionsCachingHybridNet10Version>10.11.1</MicrosoftExtensionsCachingHybridNet10Version>
+    <MicrosoftExtensionsConfigurationBinderNet10Version>10.0.16</MicrosoftExtensionsConfigurationBinderNet10Version>
+    <MicrosoftExtensionsDiagnosticsHealthChecksNet10Version>10.0.16</MicrosoftExtensionsDiagnosticsHealthChecksNet10Version>
+    <MicrosoftExtensionsHostingAbstractionsNet10Version>10.0.16</MicrosoftExtensionsHostingAbstractionsNet10Version>
   </PropertyGroup>
-  <PropertyGroup Label="Current">
-    <MicrosoftExtensionsCachingHybridVersion>9.10.0</MicrosoftExtensionsCachingHybridVersion>
-    <MicrosoftExtensionsConfigurationBinderVersion>10.0.1</MicrosoftExtensionsConfigurationBinderVersion>
-    <MicrosoftExtensionsDiagnosticsHealthChecksVersion>9.0.11</MicrosoftExtensionsDiagnosticsHealthChecksVersion>
-    <MicrosoftExtensionsHostingAbstractionsVersion>9.0.11</MicrosoftExtensionsHostingAbstractionsVersion>
-  </PropertyGroup>
-  <PropertyGroup Label="LTS">
-    <MicrosoftExtensionsCachingHybridLTSVersion>9.10.0</MicrosoftExtensionsCachingHybridLTSVersion>
-    <MicrosoftExtensionsConfigurationBinderLTSVersion>10.0.1</MicrosoftExtensionsConfigurationBinderLTSVersion>
-    <MicrosoftExtensionsDiagnosticsHealthChecksLTSVersion>8.0.22</MicrosoftExtensionsDiagnosticsHealthChecksLTSVersion>
-    <MicrosoftExtensionsHostingAbstractionsLTSVersion>8.0.1</MicrosoftExtensionsHostingAbstractionsLTSVersion>
+  <PropertyGroup Label="net11.0">
+    <MicrosoftExtensionsCachingHybridNet11Version>11.1.0</MicrosoftExtensionsCachingHybridNet11Version>
+    <MicrosoftExtensionsConfigurationBinderNet11Version>11.0.1</MicrosoftExtensionsConfigurationBinderNet11Version>
+    <MicrosoftExtensionsDiagnosticsHealthChecksNet11Version>11.0.1</MicrosoftExtensionsDiagnosticsHealthChecksNet11Version>
+    <MicrosoftExtensionsHostingAbstractionsNet11Version>11.0.1</MicrosoftExtensionsHostingAbstractionsNet11Version>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Aspire.Hosting" Version="13.6.5" />
+    <PackageVersion Include="Aspire.Hosting" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.AppHost" Version="17.0.1" />
+    <PackageVersion Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
     <PackageVersion Include="Couchbase.Extensions.Caching" Version="5.0.1" />
     <PackageVersion Include="Couchbase.Extensions.DependencyInjection" Version="3.10.2" />
     <PackageVersion Include="Couchbase.Extensions.OpenTelemetry" Version="3.10.2" />
@@ -42,23 +38,19 @@
     <PackageVersion Include="System.Text.Json" Version="10.0.16" />
     <PackageVersion Include="xunit.v3.mtp-v2" Version="3.2.2" />
   </ItemGroup>
-  <!-- The following 3 groups are for packages that need to switch based on the .NET TFM being used. -->
+  <!-- The following 2 groups are for packages that need to switch based on the .NET TFM being used. net10.0 versions
+       also serve the netstandard2.1 and net472 targets of Couchbase.HealthChecks. net11.0 versions serve net11.0 and
+       later. -->
   <ItemGroup>
-    <PackageVersion Include="Microsoft.Extensions.Caching.Hybrid" Version="$(MicrosoftExtensionsCachingHybridLTSVersion)" />
-    <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="$(MicrosoftExtensionsConfigurationBinderLTSVersion)" />
-    <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="$(MicrosoftExtensionsDiagnosticsHealthChecksLTSVersion)" />
-    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="$(MicrosoftExtensionsHostingAbstractionsLTSVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.Hybrid" Version="$(MicrosoftExtensionsCachingHybridNet10Version)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="$(MicrosoftExtensionsConfigurationBinderNet10Version)" />
+    <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks" Version="$(MicrosoftExtensionsDiagnosticsHealthChecksNet10Version)" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="$(MicrosoftExtensionsHostingAbstractionsNet10Version)" />
   </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net9.0'">
-    <PackageVersion Update="Microsoft.Extensions.Caching.Hybrid" Version="$(MicrosoftExtensionsCachingHybridVersion)" />
-    <PackageVersion Update="Microsoft.Extensions.Configuration.Binder" Version="$(MicrosoftExtensionsConfigurationBinderVersion)" />
-    <PackageVersion Update="Microsoft.Extensions.Diagnostics.HealthChecks" Version="$(MicrosoftExtensionsDiagnosticsHealthChecksVersion)" />
-    <PackageVersion Update="Microsoft.Extensions.Hosting.Abstractions" Version="$(MicrosoftExtensionsHostingAbstractionsVersion)" />
-  </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0' Or '$(ForceLatestDotnetVersions)' == 'true'">
-    <PackageVersion Update="Microsoft.Extensions.Caching.Hybrid" Version="$(MicrosoftExtensionsCachingHybridPreviewVersion)" />
-    <PackageVersion Update="Microsoft.Extensions.Configuration.Binder" Version="$(MicrosoftExtensionsConfigurationBinderPreviewVersion)" />
-    <PackageVersion Update="Microsoft.Extensions.Diagnostics.HealthChecks" Version="$(MicrosoftExtensionsDiagnosticsHealthChecksPreviewVersion)" />
-    <PackageVersion Update="Microsoft.Extensions.Hosting.Abstractions" Version="$(MicrosoftExtensionsHostingAbstractionsPreviewVersion)" />
+  <ItemGroup Condition="('$(TargetFramework)' != '' And $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))) Or '$(ForceLatestDotnetVersions)' == 'true'">
+    <PackageVersion Update="Microsoft.Extensions.Caching.Hybrid" Version="$(MicrosoftExtensionsCachingHybridNet11Version)" />
+    <PackageVersion Update="Microsoft.Extensions.Configuration.Binder" Version="$(MicrosoftExtensionsConfigurationBinderNet11Version)" />
+    <PackageVersion Update="Microsoft.Extensions.Diagnostics.HealthChecks" Version="$(MicrosoftExtensionsDiagnosticsHealthChecksNet11Version)" />
+    <PackageVersion Update="Microsoft.Extensions.Hosting.Abstractions" Version="$(MicrosoftExtensionsHostingAbstractionsNet11Version)" />
   </ItemGroup>
 </Project>

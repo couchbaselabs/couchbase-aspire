@@ -9,7 +9,7 @@ internal static class Helpers
     {
         if (File.Exists(pfxFile))
         {
-            return new X509Certificate2(pfxFile, password, X509KeyStorageFlags.Exportable);
+            return X509CertificateLoader.LoadPkcs12FromFile(pfxFile, password, X509KeyStorageFlags.Exportable);
         }
         else
         {

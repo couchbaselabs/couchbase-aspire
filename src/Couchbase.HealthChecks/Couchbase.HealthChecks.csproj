@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>$(DefaultTargetFramework);netstandard2.1;net472</TargetFrameworks>
+    <TargetFrameworks>$(AllTargetFrameworks);netstandard2.1;net472</TargetFrameworks>
     <PackageTags>HealthCheck;HealthChecks;Health;Couchbase</PackageTags>
     <Description>Couchbase.HealthChecks is the health check package for Couchbase.</Description>
   </PropertyGroup>
