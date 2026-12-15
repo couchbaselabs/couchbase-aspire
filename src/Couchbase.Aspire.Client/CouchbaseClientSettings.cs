@@ -4,15 +4,8 @@ namespace Couchbase.Aspire.Client;
 
 public sealed partial class CouchbaseClientSettings
 {
-    private const string ConnectionStringRegexPattern = @"^(?<scheme>[^:]+)://(?:(?<username>[^\n@:]+)(?:\:(?<password>[^\n@]*))?@)?(?<hosts>[^\n?/]+)(?:/(?<bucket>[^\n?/]+)?)?(?:\?(?<params>.+))?";
-
-#if NET8_0_OR_GREATER
-    [GeneratedRegex(ConnectionStringRegexPattern, RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"^(?<scheme>[^:]+)://(?:(?<username>[^\n@:]+)(?:\:(?<password>[^\n@]*))?@)?(?<hosts>[^\n?/]+)(?:/(?<bucket>[^\n?/]+)?)?(?:\?(?<params>.+))?", RegexOptions.CultureInvariant)]
     private static partial Regex ConnectionStringRegex();
-#else
-    private static Regex? _connectionStringRegex;
-    private static Regex ConnectionStringRegex() => _connectionStringRegex ??= new Regex(ConnectionStringRegexPattern, RegexOptions.CultureInvariant);
-#endif
 
     /// <summary>
     /// Gets or sets the connection string of the Couchbase server to connect to.

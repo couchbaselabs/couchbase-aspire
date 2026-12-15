@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -6,15 +6,16 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <UserSecretsId>4e41d85e-5551-4566-9675-cc7ff2f97f16</UserSecretsId>
-    <!-- Resolve DCP and the dashboard from the Aspire CLI bundle. Uses the aspire CLI on PATH, or falls back
-         to dnx (.NET 10 SDK) to fetch the CLI version paired with the AppHost SDK, which is what CI uses. -->
-    <AspireUseCliBundle>true</AspireUseCliBundle>
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Aspire.Test.WebApp\Aspire.Test.WebApp.csproj" />
-    <ProjectReference Include="..\..\src\Couchbase.Aspire.Hosting\Couchbase.Aspire.Hosting.csproj" IsAspireProjectResource="false" />
-    <ProjectReference Include="..\..\src\Couchbase.Aspire.Hosting.Indices\Couchbase.Aspire.Hosting.Indices.csproj" IsAspireProjectResource="false" />
+    <PackageReference Include="Aspire.Hosting.AppHost" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Couchbase.Aspire.Hosting\Couchbase.Aspire.Hosting.csproj" />
+    <ProjectReference Include="..\..\src\Couchbase.Aspire.Hosting.Indices\Couchbase.Aspire.Hosting.Indices.csproj" />
   </ItemGroup>
 
 </Project>

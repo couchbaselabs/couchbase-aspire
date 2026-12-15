@@ -6,7 +6,7 @@ Provides extension methods and resource definitions to add index management to a
 
 ### Prerequisites
 
-- Aspire 13.6.5 or later. The AppHost must use `Aspire.AppHost.Sdk` 13.6.5 or later, and any direct `Aspire.Hosting` reference must be 13.6.5 or later.
+- Aspire 17.0.1 or later, with an AppHost that targets .NET 10 or later. Any direct `Aspire.Hosting` or `Aspire.Hosting.AppHost` reference must be 17.0.1 or later.
 
 ### Install the package
 

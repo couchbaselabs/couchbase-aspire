@@ -43,7 +43,7 @@ var cacheBucket = couchbase.AddBucket("cache-bucket", bucketName: "cache")
 
 var sampleBucket = couchbase.AddSampleBucket("travel-sample-bucket", "travel-sample");
 
-builder.AddProject<Projects.Aspire_Test_WebApp>("aspire-test-webapp")
+builder.AddDotnetProject("aspire-test-webapp", "../Aspire.Test.WebApp/Aspire.Test.WebApp.csproj")
     .WithExternalHttpEndpoints()
     .WithHttpHealthCheck("/health")
     .WithReference(testBucket).WaitFor(testBucket)

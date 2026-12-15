@@ -1,11 +1,9 @@
 <Project>
   <PropertyGroup>
-    <DefaultTargetFramework>net8.0</DefaultTargetFramework>
-    <AllTargetFrameworks>$(DefaultTargetFramework);net9.0;net10.0</AllTargetFrameworks>
-    <!-- Keep building for out-of-support TFMs for back-compat; hides the Couchbase SDK's CBNET1001 warnings -->
-    <SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+    <DefaultTargetFramework>net10.0</DefaultTargetFramework>
+    <AllTargetFrameworks>$(DefaultTargetFramework);net11.0</AllTargetFrameworks>
 
-    <LangVersion>14</LangVersion>
+    <LangVersion>15</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseArtifactsOutput>true</UseArtifactsOutput>

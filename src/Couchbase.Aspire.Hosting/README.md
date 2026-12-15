@@ -6,7 +6,7 @@ Provides extension methods and resource definitions for an Aspire AppHost to con
 
 ### Prerequisites
 
-- Aspire 13.6.5 or later. The AppHost must use `Aspire.AppHost.Sdk` 13.6.5 or later, and any direct `Aspire.Hosting` reference must be 13.6.5 or later.
+- Aspire 17.0.1 or later, with an AppHost that targets .NET 10 or later. Any direct `Aspire.Hosting` or `Aspire.Hosting.AppHost` reference must be 17.0.1 or later.
 
 ### Install the package
 
@@ -23,7 +23,7 @@ and consume the connection using the following methods:
 var couchbase = builder.AddCouchbase("couchbase");
 var bucket = couchbase.AddBucket("mybucket");
 
-var myService = builder.AddProject<Projects.MyService>()
+var myService = builder.AddDotnetProject("myservice", "../MyService/MyService.csproj")
     .WithReference(bucket)
     .WaitFor(bucket);
 ```
@@ -44,7 +44,7 @@ var group2 = couchbase.AddServerGroup("couchbase-group2")
     .WithServices(CouchbaseServices.Index | CouchbaseServices.Query)
     .WithReplicas(2);
 
-var myService = builder.AddProject<Projects.MyService>()
+var myService = builder.AddDotnetProject("myservice", "../MyService/MyService.csproj")
     .WithReference(bucket)
     .WaitFor(bucket);
 ```

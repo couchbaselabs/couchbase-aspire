@@ -172,8 +172,6 @@ public static class AspireCouchbaseDistributedCacheExtensions
         return builder;
     }
 
-#if NET9_0_OR_GREATER
-
     // The opinionated hybrid cache registration assumes that the distributed cache and hybrid cache are
     // both registered with the same service key (or no service key). If a more complex configuration
     // is desired, the consumer may register the hybrid cache themselves, use the ApplyCouchbaseDefaults method
@@ -313,7 +311,7 @@ public static class AspireCouchbaseDistributedCacheExtensions
     /// <remarks>
     /// - Sets <see cref="HybridCacheOptions.MaximumKeyLength"/> to the Couchbase maximum of 250 characters.
     /// - Sets <see cref="HybridCacheOptions.MaximumPayloadBytes"/> to the Couchbase maximum of 20MB.
-    /// - Sets <see cref="HybridCacheOptions.DisableCompression"/> to <c>true</c> to prefer Snappy compression built into the Couchbase SDK.
+    /// - Before .NET 11, sets <c>HybridCacheOptions.DisableCompression</c> to <c>true</c> to prefer Snappy compression built into the Couchbase SDK.
     /// </remarks>
     public static void ApplyCouchbaseDefaults(this HybridCacheOptions options)
     {
@@ -321,7 +319,11 @@ public static class AspireCouchbaseDistributedCacheExtensions
 
         options.MaximumKeyLength = 250; // Maximum Couchbase key size
         options.MaximumPayloadBytes = 20 * 1024 * 1024; // Maximum 20MB Couchbase document size
-        options.DisableCompression = true; // Prefer Snappy compression built into the Couchbase SDK
+#if !NET11_0_OR_GREATER
+        // Prefer Snappy compression built into the Couchbase SDK. Obsolete in the .NET 11 HybridCache package, which
+        // has no built-in compression to disable.
+        options.DisableCompression = true;
+#endif
     }
 
     private static AspireCouchbaseClientBuilder WithHybridCacheCore(
@@ -356,6 +358,4 @@ public static class AspireCouchbaseDistributedCacheExtensions
 
         return builder;
     }
-
-#endif
 }

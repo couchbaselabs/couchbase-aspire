@@ -1,4 +1,10 @@
 <Project>
+  <!-- Compile async methods for runtime async when targeting .NET 11 or later, see
+       https://learn.microsoft.com/dotnet/csharp/asynchronous-programming/runtime-async -->
+  <PropertyGroup Condition="'$(TargetFramework)' != '' And $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+    <Features>$(Features);runtime-async=on</Features>
+  </PropertyGroup>
+
   <ItemGroup>
     <!-- Remove first so we can add README. We can't use Update because it won't be in the None ItemGroup for multi-targeted builds -->
     <None Remove="README.md" />
