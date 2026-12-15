@@ -121,6 +121,12 @@ In your AppHost project, install the `Couchbase.Aspire.Hosting` library with  [N
 dotnet add package Couchbase.Aspire.Hosting
 ```
 
+The examples below add your service with `AddDotnetProject`, which comes from the `Aspire.Hosting.Dotnet` package:
+
+```dotnetcli
+dotnet add package Aspire.Hosting.Dotnet
+```
+
 Then, in the _AppHost.cs_ file of your project, register a Couchbase cluster and consume the connection using the following methods:
 
 ```csharp

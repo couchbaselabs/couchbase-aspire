@@ -14,6 +14,12 @@ Provides extension methods and resource definitions to add index management to a
 dotnet add package Couchbase.Aspire.Hosting.Indices
 ```
 
+The examples below add your service with `AddDotnetProject`, which comes from the `Aspire.Hosting.Dotnet` package:
+
+```dotnetcli
+dotnet add package Aspire.Hosting.Dotnet
+```
+
 ## Usage example
 
 In the _AppHost.cs_ file of your `AppHost`, add indices to a Couchbase bucket resource using the following methods:
@@ -23,7 +29,7 @@ var couchbase = builder.AddCouchbase("couchbase");
 var bucket = couchbase.AddBucket("mybucket")
     .WithIndices("../indices");
 
-var myService = builder.AddProject<Projects.MyService>()
+var myService = builder.AddDotnetProject("myservice", "../MyService/MyService.csproj")
     .WithReference(bucket)
     .WaitFor(bucket);
 ```
@@ -39,7 +45,7 @@ var bucket = couchbase.AddBucket("mybucket");
 var bucketIndices = bucket.AddIndexManager("mybucket-indices")
     .WithIndices("../indices");
 
-var myService = builder.AddProject<Projects.MyService>()
+var myService = builder.AddDotnetProject("myservice", "../MyService/MyService.csproj")
     .WithReference(bucket)
     .WaitFor(bucket)
     .WaitForCompletion(bucketIndices);
@@ -66,7 +72,7 @@ var bucketIndices = bucket.AddIndexManager("mybucket-indices")
     .WithIndices("../indices")
     .WithCertificateAuthorityCollection(certAuthorityCollection); // Trust the certificate for index management
 
-var myService = builder.AddProject<Projects.MyService>()
+var myService = builder.AddDotnetProject("myservice", "../MyService/MyService.csproj")
     .WithReference(bucket)
     .WaitFor(bucket)
     .WaitForCompletion(bucketIndices);

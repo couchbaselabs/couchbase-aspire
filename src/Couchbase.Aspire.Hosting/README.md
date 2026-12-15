@@ -14,6 +14,12 @@ Provides extension methods and resource definitions for an Aspire AppHost to con
 dotnet add package Couchbase.Aspire.Hosting
 ```
 
+The examples below add your service with `AddDotnetProject`, which comes from the `Aspire.Hosting.Dotnet` package:
+
+```dotnetcli
+dotnet add package Aspire.Hosting.Dotnet
+```
+
 ## Usage example
 
 In the _AppHost.cs_ file of your `AppHost`, add a Couchbase cluster resource with the data, query, and index services
